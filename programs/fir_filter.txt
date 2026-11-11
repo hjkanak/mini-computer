@@ -1,0 +1,35 @@
+% FIR filter, out[k] = sum over i of in[k + i] * w[i], for k = 0 .. N - 9
+% address 0 holds N, 8 weights follow at 4, the input starts at 36
+% the output starts at 256
+%
+% 8 outputs are computed together: for every weight w[i] the 8 inputs
+% in[k + i] .. in[k + i + 7] are multiplied by it and added to an
+% accumulator, the unaligned loads give the shifted windows
+x1 = 0
+x2 = [x1]         % N
+x3 = x2 - 8       % number of outputs
+x4 = 0            % k, first output of the current block
+x5 = 16
+x5 = x5 * 16      % address of the output, 256
+.block
+x6 = x4 - x3
+BEQ .done
+x7 = x4 * 4
+x7 = x7 + 36      % address of in[k]
+v4 = v4 * 0       % accumulator = 0
+x8 = 0            % weight offset
+.tap
+x9 = x8 + 4       % address of w[i]
+x10 = [x9]
+v1 = [x7]         % in[k + i] .. in[k + i + 7]
+v2 = v1 * x10
+v4 = v4 + v2
+x7 = x7 + 4
+x8 = x8 + 4
+x11 = x8 - 32
+BNE .tap
+[x5] = v4
+x5 = x5 + 32
+x4 = x4 + 8
+BAL .block
+.done

@@ -1,0 +1,11 @@
+% sum of five numbers, N is fixed when the program is written
+x1 = 12
+x2 = 7
+x3 = 30
+x4 = 5
+x5 = 46
+x6 = x1 + x2
+x7 = x3 + x4
+x8 = x6 + x7
+x9 = x8 + x5
+Write x9, 0

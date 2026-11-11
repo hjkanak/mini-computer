@@ -1,0 +1,6 @@
+% counts down from 5 and prints every value
+x1 = 5
+.loop
+print x1
+x1 = x1 - 1
+BNE .loop

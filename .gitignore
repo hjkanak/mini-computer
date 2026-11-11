@@ -1,0 +1,7 @@
+build/
+mini_computer
+*.o
+*.d
+*.log
+/program.byte
+*.out.byte

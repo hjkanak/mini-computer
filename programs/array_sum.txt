@@ -1,0 +1,18 @@
+% sum of an array
+% address 0 holds the size, the numbers start at address 4
+% the sum is stored right after the last number
+x1 = 0          % index
+x2 = 0          % sum
+x3 = 0          % address
+x4 = [x3]       % size of the array
+.loopback
+x15 = x1 - x4   % compare index with size
+BEQ .exit
+x3 = x3 + 4     % next number
+x6 = [x3]
+x2 = x2 + x6
+x1 = x1 + 1
+BAL .loopback
+.exit
+x3 = x3 + 4
+[x3] = x2
